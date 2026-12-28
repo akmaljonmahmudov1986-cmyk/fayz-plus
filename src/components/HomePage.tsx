@@ -1,10 +1,16 @@
 import LeadForm, { type FormText } from "@/components/LeadForm";
-import { clinic, conditions, faq, formatPhone, photos, services, steps } from "@/lib/clinic";
+import { clinic, conditions, faq, formConditions, formatPhone, photos, services, steps } from "@/lib/clinic";
+import { countries } from "@/lib/phone";
 import { home, privacy, write, type Script } from "@/lib/script";
 
 const formText: FormText = {
   name: "Ismingiz",
   phone: "Telefon raqamingiz",
+  country: "Davlat kodi",
+  condition: "Qanday kasallik bo'yicha murojaat qilmoqchisiz?",
+  choose: "Tanlang",
+  other: "Boshqa kasallik",
+  otherHint: "Nima bezovta qilyapti?",
   submit: "Ko'rikka yozilish",
   sending: "Yuborilmoqda...",
   nameErr: "Ismingizni yozing",
@@ -44,6 +50,7 @@ export default function HomePage({ script }: { script: Script }) {
         },
         geo: { "@type": "GeoCoordinates", latitude: geo.lat, longitude: geo.lng },
         hasMap: clinic.mapUrl,
+        areaServed: countries.map((c) => ({ "@type": "Country", name: t(c.name) })),
         ...(hours.length && { openingHours: hours.map((h) => h.schema) }),
         employee: doctors.map((d) => ({ "@type": "Person", name: t(d.name) })),
         sameAs: [`https://www.instagram.com/${instagram}/`, `https://t.me/${telegram}`],
@@ -114,7 +121,7 @@ export default function HomePage({ script }: { script: Script }) {
               ))}
             </div>
             <div className="warn">
-              <h3>{t("Bularda kutmang, darhol 103 ga qo'ng'iroq qiling")}</h3>
+              <h3>{t("Bu belgilarda shoshilinch tibbiy yordam kerak")}</h3>
               <p>{t("Yuz to'satdan qiyshaysa, qo'l yoki oyoq birdan bo'shashsa, nutq buzilsa. Bel og'rig'i bilan birga siydik yoki najasni tuta olmay qolsangiz.")}</p>
             </div>
           </div>
@@ -172,17 +179,23 @@ export default function HomePage({ script }: { script: Script }) {
 
         <section className="book" id="yozilish">
           <div className="wrap split">
-            <div>
-              <h2>{t("Ko'rikka yozilish")}</h2>
-              <ol className="steps">
-                {steps.map((s) => <li key={s.title}><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}
-              </ol>
-            </div>
+            <h2>{t("Ko'rikka yozilish")}</h2>
             <LeadForm
+              conditions={formConditions.map(t)}
+              countryNames={Object.fromEntries(countries.map((c) => [c.id, t(c.name)]))}
               text={Object.fromEntries(Object.entries(formText).map(([k, v]) => [k, t(v)])) as FormText}
               phone={phone}
               privacyUrl={privacy[script]}
             />
+            <div>
+              <ol className="steps">
+                {steps.map((s) => <li key={s.title}><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}
+              </ol>
+              <div className="abroad">
+                <h3>{t("Boshqa davlatdan kelasizmi?")}</h3>
+                <p>{t("Tojikiston, Qirg'iziston va Turkmanistondan ham yozilishingiz mumkin. Formada davlat kodini tanlang yoki")} <a href={`https://t.me/${telegram}`}>{t("Telegramda yozing")}</a>. {t("Kelish vaqtini oldindan kelishamiz.")}</p>
+              </div>
+            </div>
           </div>
         </section>
 

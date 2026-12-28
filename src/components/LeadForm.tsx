@@ -1,20 +1,32 @@
 "use client";
-import { useRef, useState } from "react";
+import { useRef, useState, useSyncExternalStore } from "react";
 import { pixels } from "@/lib/clinic";
-import { normalizePhone } from "@/lib/phone";
+import { countries, normalizePhone } from "@/lib/phone";
 import { getSource } from "@/lib/source";
 
 export type FormText = Record<
-  "name" | "phone" | "submit" | "sending" | "nameErr" | "phoneErr" | "failed" | "call" | "consent" | "privacy" | "doneTitle" | "doneText",
+  "name" | "phone" | "country" | "condition" | "choose" | "other" | "otherHint" | "submit" | "sending" | "nameErr" | "phoneErr" | "failed" | "call" | "consent" | "privacy" | "doneTitle" | "doneText",
   string
 >;
+type Props = { text: FormText; conditions: string[]; countryNames: Record<string, string>; phone: string; privacyUrl: string };
 type Status = "idle" | "sending" | "done" | "failed";
 type Fbq = (...args: unknown[]) => void;
 
 const cookie = (name: string) =>
   document.cookie.split("; ").find((c) => c.startsWith(`${name}=`))?.slice(name.length + 1) ?? "";
 
-export default function LeadForm({ text, phone, privacyUrl }: { text: FormText; phone: string; privacyUrl: string }) {
+/** Telefon vaqt mintaqasiga qarab davlat kodi oldindan tanlanadi. */
+const noStore = () => () => {};
+const guessCountry = () => {
+  const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+  return (countries.find((c) => c.zone.test(zone)) ?? countries[0]).id;
+};
+
+export default function LeadForm({ text, conditions, countryNames, phone, privacyUrl }: Props) {
+  const guessed = useSyncExternalStore(noStore, guessCountry, () => countries[0].id);
+  const [picked, setPicked] = useState("");
+  const country = countries.find((c) => c.id === (picked || guessed)) ?? countries[0];
+  const [condition, setCondition] = useState("");
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<{ name?: boolean; phone?: boolean }>({});
   const eventId = useRef("");
@@ -24,7 +36,8 @@ export default function LeadForm({ text, phone, privacyUrl }: { text: FormText; 
     const form = e.currentTarget;
     const data = new FormData(form);
     const ism = String(data.get("name") ?? "").trim();
-    const telefon = normalizePhone(String(data.get("phone") ?? ""));
+    const telefon = normalizePhone(String(data.get("phone") ?? ""), country);
+    const izoh = [condition, String(data.get("details") ?? "").trim()].filter(Boolean).join(": ");
     setErrors({ name: ism.length < 2, phone: !telefon });
     if (ism.length < 2 || !telefon) {
       form.querySelector<HTMLInputElement>(ism.length < 2 ? "#name" : "#phone")?.focus();
@@ -39,7 +52,7 @@ export default function LeadForm({ text, phone, privacyUrl }: { text: FormText; 
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ism, telefon, izoh: "", src, eventId: eventId.current, fbp: cookie("_fbp"), fbc: cookie("_fbc"),
+          ism, telefon, izoh, src, eventId: eventId.current, fbp: cookie("_fbp"), fbc: cookie("_fbc"),
           pageUrl: location.href, website: data.get("website"),
         }),
       });
@@ -70,10 +83,32 @@ export default function LeadForm({ text, phone, privacyUrl }: { text: FormText; 
       </div>
       <div>
         <label htmlFor="phone">{text.phone}</label>
-        <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder="+998 90 123 45 67"
-          aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} />
-        {errors.phone && <p className="err" id="phone-err">{text.phoneErr} 90 123 45 67</p>}
+        <div className="tel">
+          <span className="dial">
+            <span aria-hidden="true">+{country.dial}</span>
+            <select aria-label={text.country} value={country.id} onChange={(e) => setPicked(e.target.value)}>
+              {countries.map((c) => <option key={c.id} value={c.id}>{countryNames[c.id]} +{c.dial}</option>)}
+            </select>
+          </span>
+          <input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" placeholder={country.example}
+            aria-invalid={!!errors.phone} aria-describedby={errors.phone ? "phone-err" : undefined} />
+        </div>
+        {errors.phone && <p className="err" id="phone-err">{text.phoneErr} {country.example}</p>}
       </div>
+      <div>
+        <label htmlFor="condition">{text.condition}</label>
+        <select id="condition" value={condition} onChange={(e) => setCondition(e.target.value)}>
+          <option value="">{text.choose}</option>
+          {conditions.map((c) => <option key={c}>{c}</option>)}
+          <option>{text.other}</option>
+        </select>
+      </div>
+      {condition === text.other && (
+        <div>
+          <label htmlFor="details">{text.otherHint}</label>
+          <input id="details" name="details" maxLength={300} autoComplete="off" />
+        </div>
+      )}
       <input className="hp" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" />
       <button className="btn" disabled={status === "sending"}>{status === "sending" ? text.sending : text.submit}</button>
       {status === "failed" && (

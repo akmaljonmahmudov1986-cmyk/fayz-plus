@@ -74,6 +74,9 @@ export const conditions = [
   },
 ];
 
+/** Formadagi tanlov. Javob Telegramga boradi, Meta'ga yuborilmaydi. */
+export const formConditions = ["Bel yoki bo'yin og'rig'i", "Bosh og'rig'i", ...conditions.map((c) => c.name)];
+
 export const services = [
   { name: "Neyrojarrohlik", text: "Bosh miya, orqa miya va nerv kasalliklari bo'yicha ko'rik va operatsiyalar." },
   { name: "Endoskopik jarrohlik", text: "Kichik kesma orqali, kamera nazorati ostida bajariladigan operatsiyalar." },

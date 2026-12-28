@@ -7,7 +7,7 @@ import "@/app/globals.css";
 export function siteMetadata(script: Script): Metadata {
   const title = write("Grija, umurtqa va nerv kasalliklarini davolash | Fayz Plus", script);
   const description = write(
-    "Andijondagi Fayz Plus klinikasi: grija, bel va bo'yin og'rig'i, umurtqa pog'onasi kasalliklari, uch shoxli nerv nevralgiyasi. Shifokor ko'rigiga yoziling, qo'ng'iroq qilamiz.",
+    "Andijondagi Fayz Plus klinikasi: grija, bel va bo'yin og'rig'i, umurtqa pog'onasi kasalliklari, uch shoxli nerv nevralgiyasi. O'zbekiston va qo'shni davlatlardan ko'rikka yozilish.",
     script,
   );
   return {
