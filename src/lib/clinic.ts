@@ -1,0 +1,97 @@
+/**
+ * Klinika haqidagi barcha faktlar shu faylda.
+ * null / bo'sh ro'yxat = hali tasdiqlanmagan: sahifada ko'rsatilmaydi.
+ * Bu yerga faqat klinika tasdiqlagan ma'lumot yoziladi.
+ */
+export type Doctor = { name: string; role?: string; experience?: string; photo?: string };
+export type Review = { name: string; text: string; source?: string };
+
+export const clinic = {
+  name: "Fayz Plus",
+  legalName: "Fayz Plyus", // logotip va Google xaritadagi yozilishi
+  url: "https://www.fayzplus.uz",
+  phone: "+998905730083",
+  telegram: "fayz1717",
+  instagram: "nevro_help",
+  email: "fayzplus2025@gmail.com",
+  address: {
+    region: "Andijon viloyati",
+    street: "Baliqchi tumani, Chinobod shaharchasi",
+    landmark: "54-maktab",
+  },
+  geo: { lat: 40.8711914, lng: 71.9829296 },
+  mapUrl: "https://www.google.com/maps/search/?api=1&query=Chinobod+Fayz+Plyus",
+  // Sayt va Instagram'da ish vaqti har xil yozilgan. Aniqlangach shu yerga kiritiladi, masalan:
+  // { days: "Dushanba-Juma", time: "09:00-16:00", schema: "Mo-Fr 09:00-16:00" }
+  hours: [] as { days: string; time: string; schema: string }[],
+  license: null as string | null,
+  doctors: [
+    { name: "Tursunov Madaminjon" },
+    { name: "Raimjonov Xurshidbek" },
+    { name: "Zokirjonov Muhammadyusuf" },
+    { name: "Tursunov Furqatbek" },
+  ] as Doctor[],
+  reviews: [] as Review[],
+};
+
+/** Reklama hisoblari: ?src=nevro bilan kelganlar NEVRO pikseliga, qolganlar FAYZ pikseliga yoziladi. */
+export const pixels = { fayz: "1862709324284094", nevro: "1531365638718394" };
+export const facebookDomainVerification = "fxjj654ivuml1214q1aqa9w85tnq1d";
+export const adsincProject = "cmuw9ajtm00wkx7assbu9rps6";
+
+/** Klinikaning o'z rasmlari (asl nusxalari: KLINIKA.jpg, 31.jpg, 9.jpg, 35.jpg). */
+export const photos = [
+  { src: "/foto/operatsiya.webp", w: 800, h: 600, alt: "Fayz Plus operatsiya xonasi" },
+  { src: "/foto/jarroh.webp", w: 800, h: 600, alt: "Jarroh operatsiya vaqtida" },
+  { src: "/foto/palata.webp", w: 800, h: 600, alt: "Bemorlar yotadigan palata" },
+];
+
+export const services = [
+  { name: "Uch shoxli nerv nevralgiyasi", text: "Yuzdagi tok urgandek o'tkir og'riq sababini aniqlash va davolash usulini tanlash." },
+  { name: "Endoskopik jarrohlik", text: "Kichik kesma orqali, kamera nazorati ostida bajariladigan operatsiyalar." },
+  { name: "Neyrojarrohlik", text: "Bosh miya, orqa miya va nerv kasalliklari bo'yicha ko'rik va operatsiyalar." },
+  { name: "Umurtqa pog'onasi", text: "Bel va bo'yin og'rig'i, oyoq yoki qo'lga beradigan og'riq bo'yicha ko'rik." },
+  { name: "MRT va KT", text: "Tasvirlar yordamida og'riq sababini aniqlash." },
+  { name: "Reabilitatsiya", text: "Operatsiyadan keyin tiklanish." },
+];
+
+/** Savollar mijozlarning Instagram izohlaridan olingan, javoblar umumiy tibbiy ma'lumot. */
+export const faq = [
+  {
+    q: "Bu kasallik nimadan kelib chiqadi?",
+    a: "Ko'pincha miya asosidagi qon tomir uch shoxli nervga tegib, uni bosib turadi. Ba'zan sabab tarqoq skleroz yoki o'sma bo'ladi. Sababni bilish uchun odatda MRT qilinadi.",
+  },
+  {
+    q: "Davosi faqat operatsiyami?",
+    a: "Yo'q. Davolash odatda dori bilan boshlanadi. Dori yordam bermay qolsa yoki uni ko'tarib bo'lmasa, shifokor operatsiya va boshqa usullarni ko'rib chiqadi.",
+  },
+  {
+    q: "Davolangandan keyin og'riq qaytadimi?",
+    a: "Har qanday usuldan keyin og'riq qaytishi mumkin, ehtimoli usulga va kasallik sababiga bog'liq. Ko'rikda shifokordan aynan sizning holatingiz haqida so'rang.",
+  },
+  {
+    q: "Operatsiya narkoz bilan bo'ladimi?",
+    a: "Og'riqsizlantirish turi operatsiya usuliga va sog'lig'ingizga bog'liq. Uni ko'rikdan keyin shifokor va anesteziolog tushuntiradi.",
+  },
+  {
+    q: "Yoshi katta odamni ham davolash mumkinmi?",
+    a: "Yoshning o'zi taqiq emas. Shifokor yurak, qon bosimi va boshqa kasalliklarni hisobga olib, mos usulni tanlaydi.",
+  },
+  {
+    q: "Homiladorman, nima qilay?",
+    a: "Dorini o'zingizcha boshlamang ham, to'xtatmang ham. Ariza yoki qo'ng'iroqda homiladorligingizni ayting va ginekologingiz bilan ham maslahatlashing.",
+  },
+  {
+    q: "Ko'rikka nima olib kelish kerak?",
+    a: "Oldingi MRT yoki KT tasvirlari, tahlillar, shifokor xulosalari va hozir ichayotgan dorilaringiz ro'yxatini.",
+  },
+];
+
+export const steps = [
+  { title: "Ariza qoldirasiz", text: "Ism va telefon raqamingizni yozasiz." },
+  { title: "Biz qo'ng'iroq qilamiz", text: "Shikoyatingizni so'raymiz va ko'rik vaqtini kelishamiz." },
+  { title: "Shifokor ko'rigi", text: "Shifokor tekshiradi va davolash yo'llarini tushuntiradi." },
+];
+
+export const formatPhone = (p: string) =>
+  p.replace(/^\+998(\d{2})(\d{3})(\d{2})(\d{2})$/, "+998 $1 $2 $3 $4");

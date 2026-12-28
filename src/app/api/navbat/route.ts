@@ -54,11 +54,18 @@ async function sendMetaLead(req: NextRequest, d: {
   }
 }
 
+// Telegram HTML rejimida "<" yoki "&" bo'lgan ism xabarni buzadi va ariza yo'qoladi.
+const esc = (v: unknown) =>
+  String(v).slice(0, 1000).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
     const { ism, telefon, izoh, eventId, fbp, fbc, pageUrl } = data;
     const src = data.src === "nevro" ? "nevro" : "fayz";
+
+    // Yashirin maydonni faqat botlar to'ldiradi.
+    if (data.website) return NextResponse.json({ ok: true });
 
     if (!ism || !telefon) {
       return NextResponse.json(
@@ -88,11 +95,11 @@ export async function POST(req: NextRequest) {
 
     const text =
       `🩺 <b>Yangi konsultatsiya so'rovi</b>\n\n` +
-      `👤 <b>Ism-sharif:</b> ${ism}\n` +
-      `📞 <b>Telefon:</b> ${telefon}\n` +
+      `👤 <b>Ism-sharif:</b> ${esc(ism)}\n` +
+      `📞 <b>Telefon:</b> ${esc(telefon)}\n` +
       `🏷 <b>Manba:</b> ${src === "nevro" ? "Nevro Help" : "Fayz Plus"}\n` +
-      `📝 <b>Murojaat:</b> ${izoh || "—"}\n\n` +
-      `<a href="${purchaseLink}">Purchase yuborish</a>`;
+      `📝 <b>Murojaat:</b> ${izoh ? esc(izoh) : "—"}\n\n` +
+      `<a href="${esc(purchaseLink)}">Purchase yuborish</a>`;
 
     const tgUrl = `https://api.telegram.org/bot${token}/sendMessage`;
 
