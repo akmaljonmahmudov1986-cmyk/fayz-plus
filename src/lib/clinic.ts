@@ -51,24 +51,28 @@ export const photos = [
 export const conditions = [
   {
     img: "/foto/grija.webp",
+    dir: "umurtqa",
     name: "Grija (disk churrasi)",
     text: "Umurtqalar orasidagi disk bo'rtib, nervni siqadi.",
     signs: ["Bel og'rig'i oyoqqa beradi", "Bo'yin og'rig'i yelka va qo'lga beradi", "Qo'l yoki oyoq uvishadi, kuchsizlanadi"],
   },
   {
     img: "/foto/umurtqa.webp",
+    dir: "umurtqa",
     name: "Umurtqa pog'onasi kasalliklari",
     text: "Umurtqa kanali torayishi (stenoz), skolioz, umurtqa jarohati va sinishi.",
     signs: ["Yurganda oyoq og'rib, o'tirganda yengillashadi", "Bel yoki bo'yin og'rig'i uzoq vaqt o'tmaydi", "Yiqilish yoki zarbadan keyin bel og'riydi"],
   },
   {
     img: "/foto/uch-shoxli-nerv.webp",
+    dir: "nerv",
     name: "Uch shoxli nerv nevralgiyasi",
     text: "Yuzning bir tomoniga tok urgandek o'tkir og'riq kiradi.",
     signs: ["Gapirganda, chaynaganda yoki yuzga tekkanda boshlanadi", "Bir necha soniya tutib, yana qaytalanadi", "Tish shifokori sabab topmagan"],
   },
   {
     img: "/foto/yuz-spazmi.webp",
+    dir: "boshqa",
     name: "Gemifatsial spazm",
     text: "Yuzning bir tomonidagi mushaklar o'z-o'zidan tortiladi.",
     signs: ["Ko'z atrofi pirpirab tortadi", "Yuzning bir tomoni tortiladi", "Charchaganda va asabiylashganda kuchayadi"],
@@ -77,6 +81,8 @@ export const conditions = [
 
 /** Formadagi tanlov. Javob Telegramga boradi, Meta'ga yuborilmaydi. */
 export const formConditions = ["Bel yoki bo'yin og'rig'i", "Bosh og'rig'i", ...conditions.map((c) => c.name)];
+/** Har bir tanlovning CRM'dagi yo'nalishi (formConditions bilan bir xil tartibda): umurtqa | nerv | boshqa. */
+export const formConditionDirs = ["umurtqa", "boshqa", ...conditions.map((c) => c.dir)];
 
 export const services = [
   { name: "Neyrojarrohlik", text: "Bosh miya, orqa miya va nerv kasalliklari bo'yicha ko'rik va operatsiyalar." },

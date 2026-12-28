@@ -8,7 +8,7 @@ export type FormText = Record<
   "name" | "phone" | "country" | "condition" | "choose" | "other" | "otherHint" | "submit" | "sending" | "nameErr" | "phoneErr" | "failed" | "call" | "consent" | "privacy" | "doneTitle" | "doneText",
   string
 >;
-type Props = { text: FormText; conditions: string[]; countryNames: Record<string, string>; phone: string; privacyUrl: string };
+type Props = { text: FormText; conditions: string[]; conditionDirs?: string[]; countryNames: Record<string, string>; phone: string; privacyUrl: string };
 type Status = "idle" | "sending" | "done" | "failed";
 type Fbq = (...args: unknown[]) => void;
 
@@ -22,7 +22,7 @@ const guessCountry = () => {
   return (countries.find((c) => c.zone.test(zone)) ?? countries[0]).id;
 };
 
-export default function LeadForm({ text, conditions, countryNames, phone, privacyUrl }: Props) {
+export default function LeadForm({ text, conditions, conditionDirs = [], countryNames, phone, privacyUrl }: Props) {
   const guessed = useSyncExternalStore(noStore, guessCountry, () => countries[0].id);
   const [picked, setPicked] = useState("");
   const country = countries.find((c) => c.id === (picked || guessed)) ?? countries[0];
@@ -47,12 +47,14 @@ export default function LeadForm({ text, conditions, countryNames, phone, privac
     // Qayta urinishda ham bitta raqam: Meta arizani ikki marta sanamaydi.
     eventId.current ||= `lead-${Date.now()}-${Math.random().toString(36).slice(2, 10)}`;
     const src = getSource();
+    const ci = conditions.indexOf(condition);
+    const yonalish = ci >= 0 ? conditionDirs[ci] ?? "" : condition === text.other ? "boshqa" : "";
     try {
       const r = await fetch("/api/navbat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          ism, telefon, izoh, src, eventId: eventId.current, fbp: cookie("_fbp"), fbc: cookie("_fbc"),
+          ism, telefon, izoh, yonalish, src, eventId: eventId.current, fbp: cookie("_fbp"), fbc: cookie("_fbc"),
           pageUrl: location.href, website: data.get("website"),
         }),
       });

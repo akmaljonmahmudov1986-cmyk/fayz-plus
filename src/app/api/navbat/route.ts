@@ -58,7 +58,7 @@ async function sendMetaLead(req: NextRequest, d: {
 // Arizani Fayz Plus CRM'ga ham yuboradi (lid "Sayt" manbasi bilan tushadi).
 // CRM_LEAD_URL — CRM Sozlamalar → "Saytdagi forma" dagi kalitli manzil (Vercel env).
 // CRM ishlamasa ham ariza Telegram'ga baribir boradi.
-async function sendToCrm(d: { src: string; ism: string; telefon: string; izoh?: string; pageUrl?: string }) {
+async function sendToCrm(d: { src: string; ism: string; telefon: string; izoh?: string; pageUrl?: string; yonalish?: string }) {
   const url = process.env.CRM_LEAD_URL?.trim();
   if (!url) return;
   let utm: Record<string, string> = {};
@@ -79,7 +79,7 @@ async function sendToCrm(d: { src: string; ism: string; telefon: string; izoh?: 
         name: d.ism,
         phone: d.telefon,
         message: d.izoh || "",
-        dir: d.src === "nevro" ? "nerv" : "",
+        dir: ["umurtqa", "nerv", "boshqa"].includes(d.yonalish || "") ? d.yonalish : d.src === "nevro" ? "nerv" : "",
         form: d.src === "nevro" ? "Sayt: Nevro Help" : "Sayt: Fayz Plus",
         page: d.pageUrl || "",
         ...utm,
@@ -100,6 +100,7 @@ export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
     const { ism, telefon, izoh, eventId, fbp, fbc, pageUrl } = data;
+    const yonalish = typeof data.yonalish === "string" ? data.yonalish : "";
     const src = data.src === "nevro" ? "nevro" : "fayz";
 
     // Yashirin maydonni faqat botlar to'ldiradi.
@@ -143,7 +144,7 @@ export async function POST(req: NextRequest) {
 
     const tgUrl = `https://api.telegram.org/bot${token}/sendMessage`;
 
-    const crm = sendToCrm({ src, ism: String(ism), telefon: String(telefon), izoh: izoh ? String(izoh) : "", pageUrl });
+    const crm = sendToCrm({ src, ism: String(ism), telefon: String(telefon), izoh: izoh ? String(izoh) : "", pageUrl, yonalish });
 
     const tgRes = await fetch(tgUrl, {
       method: "POST",
