@@ -105,7 +105,7 @@ details p { padding: 0 0 20px; color: var(--soft); max-width: 62ch; }
 .place { padding: 0; background: var(--tint); }
 .place img { width: 100%; }
 address { font-style: normal; display: grid; gap: 16px; align-content: center; padding: 40px 20px 52px; }
-.num { font-size: clamp(1.7rem, 7.4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.num { display: block; width: fit-content; line-height: 1.5; font-size: clamp(1.7rem, 7.4vw, 2.4rem); font-weight: 800; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 
 .foot { padding: 32px 0 120px; font-size: .95rem; color: var(--soft); }
 .foot a { display: inline-block; padding: 12px 0; }

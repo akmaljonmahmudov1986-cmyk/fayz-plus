@@ -15,7 +15,7 @@ export default function PrivacyPage({ script }: { script: Script }) {
       <p><a href={home[script]}>← {t("Bosh sahifa")}</a></p>
       <h1>{t("Maxfiylik siyosati")}</h1>
       {parts.map(([h, p]) => <div key={h}><h2>{t(h)}</h2><p>{t(p)}</p></div>)}
-      <p><a href={`tel:${clinic.phone}`}>{formatPhone(clinic.phone)}</a><br /><a href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
+      <p><a href={`tel:${clinic.phone}`}>{formatPhone(clinic.phone)}</a><br /><a href={`tel:${clinic.phone2}`}>{formatPhone(clinic.phone2)}</a><br /><a href={`mailto:${clinic.email}`}>{clinic.email}</a></p>
     </main>
   );
 }

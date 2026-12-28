@@ -25,7 +25,7 @@ const formText: FormText = {
 
 export default function HomePage({ script }: { script: Script }) {
   const t = (s: string) => write(s, script);
-  const { phone, telegram, instagram, address, geo, hours, doctors, reviews, license } = clinic;
+  const { phone, phone2, telegram, instagram, address, geo, hours, doctors, reviews, license } = clinic;
   const other: Script = script === "kirill" ? "lotin" : "kirill";
   const tel = `tel:${phone}`;
 
@@ -40,7 +40,7 @@ export default function HomePage({ script }: { script: Script }) {
         url: clinic.url,
         logo: `${clinic.url}/logo.webp`,
         image: `${clinic.url}/foto/klinika-960.webp`,
-        telephone: phone,
+        telephone: [phone, phone2],
         email: clinic.email,
         address: {
           "@type": "PostalAddress",
@@ -217,7 +217,10 @@ export default function HomePage({ script }: { script: Script }) {
             <h2>{t("Manzil va aloqa")}</h2>
             <p>{t(`${address.region}, ${address.street}.`)}<br />{t(`Mo'ljal: ${address.landmark}.`)}</p>
             {hours.map((h) => <p key={h.days}>{t(h.days)}: {h.time}</p>)}
-            <p><a className="num" href={tel}>{formatPhone(phone)}</a></p>
+            <p>
+              <a className="num" href={tel}>{formatPhone(phone)}</a>
+              <a className="num" href={`tel:${phone2}`}>{formatPhone(phone2)}</a>
+            </p>
             <div className="acts">
               <a className="btn" href={clinic.mapUrl}>{t("Xaritada ochish")}</a>
               <a className="btn ghost" href={`https://t.me/${telegram}`}>{t("Telegramda yozish")}</a>
@@ -231,6 +234,7 @@ export default function HomePage({ script }: { script: Script }) {
           <p><b>{t(clinic.name)}</b>. {t("Endoskopik jarrohlik va neyrojarrohlik markazi")}{license && `. ${t("Litsenziya")}: ${license}`}</p>
           <p className="links">
             <a href={tel}>{formatPhone(phone)}</a>
+            <a href={`tel:${phone2}`}>{formatPhone(phone2)}</a>
             <a href={`https://www.instagram.com/${instagram}/`}>Instagram</a>
             <a href={`https://t.me/${telegram}`}>Telegram</a>
             <a href={privacy[script]}>{t("Maxfiylik siyosati")}</a>

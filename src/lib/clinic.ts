@@ -10,7 +10,8 @@ export const clinic = {
   name: "Fayz Plus",
   legalName: "Fayz Plyus", // logotip va Google xaritadagi yozilishi
   url: "https://www.fayzplus.uz",
-  phone: "+998905730083",
+  phone: "+998905730083", // asosiy raqam: tugmalar shunga qo'ng'iroq qiladi
+  phone2: "+998995170083",
   telegram: "fayz1717",
   instagram: "nevro_help",
   email: "fayzplus2025@gmail.com",
