@@ -55,6 +55,43 @@ async function sendMetaLead(req: NextRequest, d: {
   }
 }
 
+// Arizani Fayz Plus CRM'ga ham yuboradi (lid "Sayt" manbasi bilan tushadi).
+// CRM_LEAD_URL — CRM Sozlamalar → "Saytdagi forma" dagi kalitli manzil (Vercel env).
+// CRM ishlamasa ham ariza Telegram'ga baribir boradi.
+async function sendToCrm(d: { src: string; ism: string; telefon: string; izoh?: string; pageUrl?: string }) {
+  const url = process.env.CRM_LEAD_URL?.trim();
+  if (!url) return;
+  let utm: Record<string, string> = {};
+  try {
+    const q = new URL(d.pageUrl || "").searchParams;
+    for (const k of ["utm_source", "utm_medium", "utm_campaign", "utm_content"]) {
+      const v = q.get(k);
+      if (v) utm[k] = v;
+    }
+  } catch {
+    utm = {};
+  }
+  try {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        name: d.ism,
+        phone: d.telefon,
+        message: d.izoh || "",
+        dir: d.src === "nevro" ? "nerv" : "",
+        form: d.src === "nevro" ? "Sayt: Nevro Help" : "Sayt: Fayz Plus",
+        page: d.pageUrl || "",
+        ...utm,
+      }),
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!r.ok) console.error("CRM error:", r.status, await r.text());
+  } catch (e) {
+    console.error("CRM exception:", e);
+  }
+}
+
 // Telegram HTML rejimida "<" yoki "&" bo'lgan ism xabarni buzadi va ariza yo'qoladi.
 const esc = (v: unknown) =>
   String(v).slice(0, 1000).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -106,6 +143,8 @@ export async function POST(req: NextRequest) {
 
     const tgUrl = `https://api.telegram.org/bot${token}/sendMessage`;
 
+    const crm = sendToCrm({ src, ism: String(ism), telefon: String(telefon), izoh: izoh ? String(izoh) : "", pageUrl });
+
     const tgRes = await fetch(tgUrl, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -115,6 +154,8 @@ export async function POST(req: NextRequest) {
         parse_mode: "HTML",
       }),
     });
+
+    await crm;
 
     if (!tgRes.ok) {
       const err = await tgRes.text();
