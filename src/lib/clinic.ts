@@ -41,9 +41,9 @@ export const adsincProject = "cmuw9ajtm00wkx7assbu9rps6";
 
 /** Klinikaning o'z rasmlari (asl nusxalari: KLINIKA.jpg, 31.jpg, 9.jpg, 35.jpg). */
 export const photos = [
-  { src: "/foto/operatsiya.webp", w: 800, h: 600, alt: "Fayz Plus operatsiya xonasi" },
-  { src: "/foto/jarroh.webp", w: 800, h: 600, alt: "Jarroh operatsiya vaqtida" },
-  { src: "/foto/palata.webp", w: 800, h: 600, alt: "Bemorlar yotadigan palata" },
+  { src: "/foto/operatsiya.webp", w: 800, h: 600, alt: "Fayz Plus operatsiya xonasi", caption: "Operatsiya xonasi" },
+  { src: "/foto/jarroh.webp", w: 800, h: 600, alt: "Jarroh operatsiya vaqtida", caption: "Operatsiya vaqtida" },
+  { src: "/foto/palata.webp", w: 800, h: 600, alt: "Bemorlar yotadigan palata", caption: "Bemorlar palatasi" },
 ];
 
 export const services = [
@@ -53,6 +53,14 @@ export const services = [
   { name: "Umurtqa pog'onasi", text: "Bel va bo'yin og'rig'i, oyoq yoki qo'lga beradigan og'riq bo'yicha ko'rik." },
   { name: "MRT va KT", text: "Tasvirlar yordamida og'riq sababini aniqlash." },
   { name: "Reabilitatsiya", text: "Operatsiyadan keyin tiklanish." },
+];
+
+/** Nerv og'rig'i va tish og'rig'ining farqi: [nerv, tish]. */
+export const compare = [
+  ["Tok urgandek, soniyalar davom etadi", "Bitta tishda, simillab uzoq turadi"],
+  ["Gapirish, chaynash yoki yengil tegish boshlaydi", "Issiq yoki sovuqdan kuchayadi"],
+  ["Tish shifokori sabab topmagan", "Milk shishadi"],
+  ["Nevrolog yoki neyrojarrohga ko'rining", "Avval tish shifokoriga boring"],
 ];
 
 /** Savollar mijozlarning Instagram izohlaridan olingan, javoblar umumiy tibbiy ma'lumot. */

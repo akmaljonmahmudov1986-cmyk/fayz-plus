@@ -1,5 +1,6 @@
+import NerveFigure from "@/components/NerveFigure";
 import LeadForm, { type FormText } from "@/components/LeadForm";
-import { clinic, faq, formatPhone, photos, services, steps } from "@/lib/clinic";
+import { clinic, compare, faq, formatPhone, photos, services, steps } from "@/lib/clinic";
 import { home, privacy, write, type Script } from "@/lib/script";
 
 const formText: FormText = {
@@ -83,59 +84,95 @@ export default function HomePage({ script }: { script: Script }) {
 
       <main>
         <section className="hero">
-          <div className="wrap intro-grid">
-            <div>
-            <h1><em>{t("Uch shoxli nerv")}</em> {t("og'rig'ini davolash")}</h1>
-            <p className="lead">{t("Yuzingizga tok urgandek og'riq kiradimi? O'zingizni yoki yaqiningizni shifokor ko'rigiga yozdiring.")}</p>
-            <div className="acts">
-              <a className="btn" href="#yozilish">{t("Ko'rikka yozilish")}</a>
-              <a className="btn ghost" href={tel}>{t("Qo'ng'iroq qilish")}</a>
+          <div className="wrap">
+            <div className="say">
+              <h1>{t("Uch shoxli nerv og'rig'ini davolash")}</h1>
+              <p className="lead">{t("Yuzingizga tok urgandek og'riq kiradimi? O'zingizni yoki yaqiningizni shifokor ko'rigiga yozdiring.")}</p>
+              <div className="acts">
+                <a className="btn light" href="#yozilish">{t("Ko'rikka yozilish")}</a>
+                <a className="btn line" href={tel}>{t("Qo'ng'iroq qilish")}</a>
+              </div>
             </div>
-            <p className="note">{t("Manzil: Andijon viloyati, Chinobod shaharchasi.")} <a href="#manzil">{t("Qanday boriladi")}</a></p>
-            </div>
-            <picture>
-              <source type="image/avif" srcSet="/foto/klinika-640.avif 640w, /foto/klinika-960.avif 960w" sizes="(min-width: 760px) 480px, calc(100vw - 40px)" />
-              <img className="photo" src="/foto/klinika-960.webp" width={960} height={640} fetchPriority="high" alt={t("Fayz Plus klinikasi binosi")} />
-            </picture>
+            <NerveFigure
+              title={t("Uch shoxli nervning yuzdagi uch tarmog'i")}
+              labels={[["Peshona", "va ko'z"], ["Yonoq,", "yuqori lab"], ["Pastki", "jag'"]].map(([a, b]) => [t(a), t(b)])}
+            />
           </div>
         </section>
 
-        <section className="wrap">
-          <h2>{t("Shu belgilar tanishmi?")}</h2>
-          <ul className="signs">
-            <li>{t("Yuzning bir tomonida tok urgandek o'tkir og'riq")}</li>
-            <li>{t("Gapirganda, chaynaganda yoki yuzga tekkanda og'riq boshlanishi")}</li>
-            <li>{t("Og'riqdan qo'rqib ovqat yeya olmaslik, yuz yuvolmaslik")}</li>
-            <li>{t("Og'riq bir necha soniya tutib, yana qaytalanishi")}</li>
-          </ul>
-          <p className="warn">{t("Yuz to'satdan qiyshaysa, qo'l yoki oyoq bo'shashsa, nutq buzilsa, kutmang: darhol 103 ga qo'ng'iroq qiling.")}</p>
+        <section>
+          <div className="wrap two">
+            <h2>{t("Shu belgilar tanishmi?")}</h2>
+            <div>
+              <ul className="signs">
+                <li>{t("Yuzning bir tomonida tok urgandek o'tkir og'riq")}</li>
+                <li>{t("Gapirganda, chaynaganda yoki yuzga tekkanda og'riq boshlanishi")}</li>
+                <li>{t("Og'riqdan qo'rqib ovqat yeya olmaslik, yuz yuvolmaslik")}</li>
+                <li>{t("Og'riq bir necha soniya tutib, yana qaytalanishi")}</li>
+              </ul>
+              <p className="warn">{t("Yuz to'satdan qiyshaysa, qo'l yoki oyoq bo'shashsa, nutq buzilsa, kutmang: darhol 103 ga qo'ng'iroq qiling.")}</p>
+            </div>
+          </div>
         </section>
 
         <section className="tint">
           <div className="wrap">
             <h2>{t("Tishmi yoki nervmi?")}</h2>
             <p className="intro">{t("Ko'pchilik avval tish shifokoriga boradi, ba'zilar sog' tishini ham oldiradi. Farqini taxmin qilish mumkin, lekin tashxisni shifokor qo'yadi.")}</p>
-            <div className="grid">
-              <article>
-                <h3>{t("Ko'proq nervga o'xshaydi")}</h3>
-                <p>{t("Og'riq tok urgandek, soniyalar davom etadi. Gapirish, chaynash yoki yengil tegish uni boshlaydi. Tish shifokori sabab topmagan.")}</p>
-              </article>
-              <article>
-                <h3>{t("Ko'proq tishga o'xshaydi")}</h3>
-                <p>{t("Og'riq bitta tishda, simillab uzoq turadi. Issiq yoki sovuqdan kuchayadi, milk shishadi. Avval tish shifokoriga boring.")}</p>
-              </article>
+            <table className="vs">
+              <thead>
+                <tr><th scope="col">{t("Nervga o'xshaydi")}</th><th scope="col">{t("Tishga o'xshaydi")}</th></tr>
+              </thead>
+              <tbody>
+                {compare.map(([a, b]) => <tr key={a}><td>{t(a)}</td><td>{t(b)}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <div className="wrap">
+            <h2>{t("Kim davolaydi va qayerda")}</h2>
+            <div className="team">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="big" src={photos[1].src} width={800} height={600} loading="lazy" decoding="async" alt={t(photos[1].alt)} />
+              <ul className="docs">
+                {doctors.map((d) => <li key={d.name}><b>{t(d.name)}</b><span>{t(d.role ?? "Shifokor")}</span></li>)}
+              </ul>
+              {[photos[0], photos[2]].map((f) => (
+                <figure key={f.src}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={f.src} width={f.w} height={f.h} loading="lazy" decoding="async" alt={t(f.alt)} />
+                  <figcaption>{t(f.caption)}</figcaption>
+                </figure>
+              ))}
             </div>
           </div>
         </section>
 
-        <section className="wrap">
-          <h2>{t("Davolash qancha turadi?")}</h2>
-          <p className="intro">{t("Narx tashxis va davolash usuliga bog'liq, shuning uchun uni telefonda aytamiz. MRT tasvirlaringiz bo'lsa, qo'ng'iroqda ayting. Kelishdan oldin narxga nimalar kirishini so'rab oling.")}</p>
-          <div className="acts"><a className="btn" href="#yozilish">{t("Narxni bilish")}</a></div>
+        {reviews.length > 0 && (
+          <section>
+            <div className="wrap">
+              <h2>{t("Bemorlarimiz fikri")}</h2>
+              <div className="quotes">
+                {reviews.map((r) => <blockquote key={r.name + r.text}><p>{r.text}</p><footer>{r.name}</footer></blockquote>)}
+              </div>
+            </div>
+          </section>
+        )}
+
+        <section className="price">
+          <div className="wrap two">
+            <h2>{t("Davolash qancha turadi?")}</h2>
+            <div>
+              <p>{t("Narx tashxis va davolash usuliga bog'liq, shuning uchun uni telefonda aytamiz. MRT tasvirlaringiz bo'lsa, qo'ng'iroqda ayting. Kelishdan oldin narxga nimalar kirishini so'rab oling.")}</p>
+              <div className="acts"><a className="btn dark" href="#yozilish">{t("Narxni bilish")}</a></div>
+            </div>
+          </div>
         </section>
 
-        <section className="tint">
-          <div className="wrap">
+        <section>
+          <div className="wrap two">
             <h2>{t("Klinika yo'nalishlari")}</h2>
             <dl className="list">
               {services.map((s) => <div key={s.name}><dt>{t(s.name)}</dt><dd>{t(s.text)}</dd></div>)}
@@ -143,44 +180,13 @@ export default function HomePage({ script }: { script: Script }) {
           </div>
         </section>
 
-        <section className="wrap">
-          <h2>{t("Shifokorlarimiz")}</h2>
-          <ul className="docs">
-            {doctors.map((d) => (
-              <li key={d.name}><b>{t(d.name)}</b>{d.role && <span>{t(d.role)}</span>}</li>
-            ))}
-          </ul>
-          <div className="photos">
-            {photos.map((f) => (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img key={f.src} className="photo" src={f.src} width={f.w} height={f.h} loading="lazy" decoding="async" alt={t(f.alt)} />
-            ))}
-          </div>
-        </section>
-
-        {reviews.length > 0 && (
-          <section className="wrap">
-            <h2>{t("Bemorlarimiz fikri")}</h2>
-            <div className="grid">
-              {reviews.map((r) => <blockquote key={r.name + r.text}><p>{r.text}</p><footer>{r.name}</footer></blockquote>)}
-            </div>
-          </section>
-        )}
-
-        <section className="tint">
-          <div className="wrap">
-            <h2>{t("Ko'rikka qanday yozilasiz")}</h2>
-            <ol className="steps">
-              {steps.map((s) => <li key={s.title}><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}
-            </ol>
-          </div>
-        </section>
-
         <section className="book" id="yozilish">
           <div className="wrap split">
             <div>
               <h2>{t("Ko'rikka yozilish")}</h2>
-              <p className="lead">{t("Raqamingizni qoldiring, ko'rik vaqtini qo'ng'iroqda kelishamiz.")}</p>
+              <ol className="steps">
+                {steps.map((s) => <li key={s.title}><h3>{t(s.title)}</h3><p>{t(s.text)}</p></li>)}
+              </ol>
             </div>
             <LeadForm
               text={Object.fromEntries(Object.entries(formText).map(([k, v]) => [k, t(v)])) as FormText}
@@ -190,23 +196,30 @@ export default function HomePage({ script }: { script: Script }) {
           </div>
         </section>
 
-        <section className="wrap">
-          <h2>{t("Ko'p so'raladigan savollar")}</h2>
-          {faq.map((f) => <details key={f.q}><summary>{t(f.q)}</summary><p>{t(f.a)}</p></details>)}
+        <section>
+          <div className="wrap two">
+            <h2>{t("Ko'p so'raladigan savollar")}</h2>
+            <div className="faq">
+              {faq.map((f, i) => <details key={f.q} open={i === 0}><summary>{t(f.q)}</summary><p>{t(f.a)}</p></details>)}
+            </div>
+          </div>
         </section>
 
-        <section className="tint" id="manzil">
-          <div className="wrap">
+        <section className="place" id="manzil">
+          <picture>
+            <source type="image/avif" srcSet="/foto/klinika-640.avif 640w, /foto/klinika-960.avif 960w" sizes="(min-width: 760px) 50vw, 100vw" />
+            <img src="/foto/klinika-960.webp" width={960} height={640} loading="lazy" decoding="async" alt={t("Fayz Plus klinikasi binosi")} />
+          </picture>
+          <address>
             <h2>{t("Manzil va aloqa")}</h2>
-            <address>
-              <p>{t(`${address.region}, ${address.street}.`)}<br />{t(`Mo'ljal: ${address.landmark}.`)}</p>
-              {hours.map((h) => <p key={h.days}>{t(h.days)}: {h.time}</p>)}
-              <div className="acts">
-                <a className="btn" href={clinic.mapUrl}>{t("Xaritada ochish")}</a>
-                <a className="btn ghost" href={`https://t.me/${telegram}`}>{t("Telegramda yozish")}</a>
-              </div>
-            </address>
-          </div>
+            <p>{t(`${address.region}, ${address.street}.`)}<br />{t(`Mo'ljal: ${address.landmark}.`)}</p>
+            {hours.map((h) => <p key={h.days}>{t(h.days)}: {h.time}</p>)}
+            <p><a className="num" href={tel}>{formatPhone(phone)}</a></p>
+            <div className="acts">
+              <a className="btn" href={clinic.mapUrl}>{t("Xaritada ochish")}</a>
+              <a className="btn ghost" href={`https://t.me/${telegram}`}>{t("Telegramda yozish")}</a>
+            </div>
+          </address>
         </section>
       </main>
 
