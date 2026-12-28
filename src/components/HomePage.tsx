@@ -1,6 +1,5 @@
-import NerveFigure from "@/components/NerveFigure";
 import LeadForm, { type FormText } from "@/components/LeadForm";
-import { clinic, compare, faq, formatPhone, photos, services, steps } from "@/lib/clinic";
+import { clinic, conditions, faq, formatPhone, photos, services, steps } from "@/lib/clinic";
 import { home, privacy, write, type Script } from "@/lib/script";
 
 const formText: FormText = {
@@ -52,9 +51,9 @@ export default function HomePage({ script }: { script: Script }) {
       {
         "@type": "MedicalWebPage",
         url: clinic.url + home[script],
-        name: t("Uch shoxli nerv og'rig'ini davolash"),
+        name: t("Umurtqa va nerv kasalliklarini davolash"),
         inLanguage: script === "kirill" ? "uz-Cyrl" : "uz-Latn",
-        about: { "@type": "MedicalCondition", name: t("Uch shoxli nerv nevralgiyasi"), alternateName: "Trigeminal neuralgia" },
+        about: conditions.map((c) => ({ "@type": "MedicalCondition", name: t(c.name) })),
         publisher: { "@id": `${clinic.url}/#clinic` },
       },
       {
@@ -84,49 +83,49 @@ export default function HomePage({ script }: { script: Script }) {
 
       <main>
         <section className="hero">
+          <picture>
+            <source type="image/avif" srcSet="/foto/bosh-640.avif 640w, /foto/bosh-1100.avif 1100w" sizes="(min-width: 760px) 58vw, 100vw" />
+            <img src="/foto/bosh-1100.webp" width={1100} height={733} fetchPriority="high" alt={t("Ekranda umurtqa pog'onasi tasviri, orqada operatsiya")} />
+          </picture>
           <div className="wrap">
             <div className="say">
-              <h1>{t("Uch shoxli nerv og'rig'ini davolash")}</h1>
-              <p className="lead">{t("Yuzingizga tok urgandek og'riq kiradimi? O'zingizni yoki yaqiningizni shifokor ko'rigiga yozdiring.")}</p>
+              <h1>{t("Umurtqa va nerv kasalliklarini davolash")}</h1>
+              <p className="lead">{t("Grija, bel va bo'yin og'rig'i, yuzdagi nerv og'rig'i. O'zingizni yoki yaqiningizni shifokor ko'rigiga yozdiring.")}</p>
               <div className="acts">
                 <a className="btn light" href="#yozilish">{t("Ko'rikka yozilish")}</a>
                 <a className="btn line" href={tel}>{t("Qo'ng'iroq qilish")}</a>
               </div>
             </div>
-            <NerveFigure
-              title={t("Uch shoxli nervning yuzdagi uch tarmog'i")}
-              labels={[["Peshona", "va ko'z"], ["Yonoq,", "yuqori lab"], ["Pastki", "jag'"]].map(([a, b]) => [t(a), t(b)])}
-            />
           </div>
         </section>
 
         <section>
-          <div className="wrap two">
-            <h2>{t("Shu belgilar tanishmi?")}</h2>
-            <div>
-              <ul className="signs">
-                <li>{t("Yuzning bir tomonida tok urgandek o'tkir og'riq")}</li>
-                <li>{t("Gapirganda, chaynaganda yoki yuzga tekkanda og'riq boshlanishi")}</li>
-                <li>{t("Og'riqdan qo'rqib ovqat yeya olmaslik, yuz yuvolmaslik")}</li>
-                <li>{t("Og'riq bir necha soniya tutib, yana qaytalanishi")}</li>
-              </ul>
-              <p className="warn">{t("Yuz to'satdan qiyshaysa, qo'l yoki oyoq bo'shashsa, nutq buzilsa, kutmang: darhol 103 ga qo'ng'iroq qiling.")}</p>
+          <div className="wrap">
+            <h2>{t("Sizni nima bezovta qilyapti?")}</h2>
+            <div className="ills">
+              {conditions.map((c) => (
+                <article key={c.name}>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={c.img} width={800} height={600} loading="lazy" decoding="async" alt={t(c.name)} />
+                  <h3>{t(c.name)}</h3>
+                  <p>{t(c.text)}</p>
+                  <ul>{c.signs.map((x) => <li key={x}>{t(x)}</li>)}</ul>
+                </article>
+              ))}
+            </div>
+            <div className="warn">
+              <h3>{t("Bularda kutmang, darhol 103 ga qo'ng'iroq qiling")}</h3>
+              <p>{t("Yuz to'satdan qiyshaysa, qo'l yoki oyoq birdan bo'shashsa, nutq buzilsa. Bel og'rig'i bilan birga siydik yoki najasni tuta olmay qolsangiz.")}</p>
             </div>
           </div>
         </section>
 
         <section className="tint">
-          <div className="wrap">
-            <h2>{t("Tishmi yoki nervmi?")}</h2>
-            <p className="intro">{t("Ko'pchilik avval tish shifokoriga boradi, ba'zilar sog' tishini ham oldiradi. Farqini taxmin qilish mumkin, lekin tashxisni shifokor qo'yadi.")}</p>
-            <table className="vs">
-              <thead>
-                <tr><th scope="col">{t("Nervga o'xshaydi")}</th><th scope="col">{t("Tishga o'xshaydi")}</th></tr>
-              </thead>
-              <tbody>
-                {compare.map(([a, b]) => <tr key={a}><td>{t(a)}</td><td>{t(b)}</td></tr>)}
-              </tbody>
-            </table>
+          <div className="wrap two">
+            <h2>{t("Qanday yordam beramiz")}</h2>
+            <dl className="list">
+              {services.map((s) => <div key={s.name}><dt>{t(s.name)}</dt><dd>{t(s.text)}</dd></div>)}
+            </dl>
           </div>
         </section>
 
@@ -168,15 +167,6 @@ export default function HomePage({ script }: { script: Script }) {
               <p>{t("Narx tashxis va davolash usuliga bog'liq, shuning uchun uni telefonda aytamiz. MRT tasvirlaringiz bo'lsa, qo'ng'iroqda ayting. Kelishdan oldin narxga nimalar kirishini so'rab oling.")}</p>
               <div className="acts"><a className="btn dark" href="#yozilish">{t("Narxni bilish")}</a></div>
             </div>
-          </div>
-        </section>
-
-        <section>
-          <div className="wrap two">
-            <h2>{t("Klinika yo'nalishlari")}</h2>
-            <dl className="list">
-              {services.map((s) => <div key={s.name}><dt>{t(s.name)}</dt><dd>{t(s.text)}</dd></div>)}
-            </dl>
           </div>
         </section>
 

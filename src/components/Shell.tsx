@@ -5,9 +5,9 @@ import { home, write, type Script } from "@/lib/script";
 import "@/app/globals.css";
 
 export function siteMetadata(script: Script): Metadata {
-  const title = write("Uch shoxli nerv og'rig'ini davolash | Fayz Plus", script);
+  const title = write("Grija, umurtqa va nerv kasalliklarini davolash | Fayz Plus", script);
   const description = write(
-    "Yuzga tok urgandek og'riq kiradimi? Andijondagi Fayz Plus klinikasida uch shoxli nerv nevralgiyasi bo'yicha shifokor ko'rigi. Raqamingizni qoldiring, qo'ng'iroq qilamiz.",
+    "Andijondagi Fayz Plus klinikasi: grija, bel va bo'yin og'rig'i, umurtqa pog'onasi kasalliklari, uch shoxli nerv nevralgiyasi. Shifokor ko'rigiga yoziling, qo'ng'iroq qilamiz.",
     script,
   );
   return {

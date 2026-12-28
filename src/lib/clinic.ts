@@ -46,32 +46,54 @@ export const photos = [
   { src: "/foto/palata.webp", w: 800, h: 600, alt: "Bemorlar yotadigan palata", caption: "Bemorlar palatasi" },
 ];
 
-export const services = [
-  { name: "Uch shoxli nerv nevralgiyasi", text: "Yuzdagi tok urgandek o'tkir og'riq sababini aniqlash va davolash usulini tanlash." },
-  { name: "Endoskopik jarrohlik", text: "Kichik kesma orqali, kamera nazorati ostida bajariladigan operatsiyalar." },
-  { name: "Neyrojarrohlik", text: "Bosh miya, orqa miya va nerv kasalliklari bo'yicha ko'rik va operatsiyalar." },
-  { name: "Umurtqa pog'onasi", text: "Bel va bo'yin og'rig'i, oyoq yoki qo'lga beradigan og'riq bo'yicha ko'rik." },
-  { name: "MRT va KT", text: "Tasvirlar yordamida og'riq sababini aniqlash." },
-  { name: "Reabilitatsiya", text: "Operatsiyadan keyin tiklanish." },
+/** Kasallik rasmlari klinikaning fayzplus.uz uchun tayyorlagan rasmlaridan qirqilgan. */
+export const conditions = [
+  {
+    img: "/foto/grija.webp",
+    name: "Grija (disk churrasi)",
+    text: "Umurtqalar orasidagi disk bo'rtib, nervni siqadi.",
+    signs: ["Bel og'rig'i oyoqqa beradi", "Bo'yin og'rig'i yelka va qo'lga beradi", "Qo'l yoki oyoq uvishadi, kuchsizlanadi"],
+  },
+  {
+    img: "/foto/umurtqa.webp",
+    name: "Umurtqa pog'onasi kasalliklari",
+    text: "Umurtqa kanali torayishi (stenoz), skolioz, umurtqa jarohati va sinishi.",
+    signs: ["Yurganda oyoq og'rib, o'tirganda yengillashadi", "Bel yoki bo'yin og'rig'i uzoq vaqt o'tmaydi", "Yiqilish yoki zarbadan keyin bel og'riydi"],
+  },
+  {
+    img: "/foto/uch-shoxli-nerv.webp",
+    name: "Uch shoxli nerv nevralgiyasi",
+    text: "Yuzning bir tomoniga tok urgandek o'tkir og'riq kiradi.",
+    signs: ["Gapirganda, chaynaganda yoki yuzga tekkanda boshlanadi", "Bir necha soniya tutib, yana qaytalanadi", "Tish shifokori sabab topmagan"],
+  },
+  {
+    img: "/foto/yuz-spazmi.webp",
+    name: "Gemifatsial spazm",
+    text: "Yuzning bir tomonidagi mushaklar o'z-o'zidan tortiladi.",
+    signs: ["Ko'z atrofi pirpirab tortadi", "Yuzning bir tomoni tortiladi", "Charchaganda va asabiylashganda kuchayadi"],
+  },
 ];
 
-/** Nerv og'rig'i va tish og'rig'ining farqi: [nerv, tish]. */
-export const compare = [
-  ["Tok urgandek, soniyalar davom etadi", "Bitta tishda, simillab uzoq turadi"],
-  ["Gapirish, chaynash yoki yengil tegish boshlaydi", "Issiq yoki sovuqdan kuchayadi"],
-  ["Tish shifokori sabab topmagan", "Milk shishadi"],
-  ["Nevrolog yoki neyrojarrohga ko'rining", "Avval tish shifokoriga boring"],
+export const services = [
+  { name: "Neyrojarrohlik", text: "Bosh miya, orqa miya va nerv kasalliklari bo'yicha ko'rik va operatsiyalar." },
+  { name: "Endoskopik jarrohlik", text: "Kichik kesma orqali, kamera nazorati ostida bajariladigan operatsiyalar." },
+  { name: "MRT va KT", text: "Tasvirlar yordamida og'riq sababini aniqlash." },
+  { name: "Reabilitatsiya", text: "Operatsiyadan keyin tiklanish." },
 ];
 
 /** Savollar mijozlarning Instagram izohlaridan olingan, javoblar umumiy tibbiy ma'lumot. */
 export const faq = [
   {
-    q: "Bu kasallik nimadan kelib chiqadi?",
-    a: "Ko'pincha miya asosidagi qon tomir uch shoxli nervga tegib, uni bosib turadi. Ba'zan sabab tarqoq skleroz yoki o'sma bo'ladi. Sababni bilish uchun odatda MRT qilinadi.",
+    q: "Grija faqat operatsiya bilan davolanadimi?",
+    a: "Yo'q. Ko'pchilikda og'riq dori va mashqlar bilan bir necha haftada kamayadi. Og'riq o'tmasa yoki qo'l-oyoq kuchsizlansa, shifokor operatsiyani ko'rib chiqadi.",
   },
   {
-    q: "Davosi faqat operatsiyami?",
-    a: "Yo'q. Davolash odatda dori bilan boshlanadi. Dori yordam bermay qolsa yoki uni ko'tarib bo'lmasa, shifokor operatsiya va boshqa usullarni ko'rib chiqadi.",
+    q: "Yuzim og'riyapti: tishmi yoki nervmi?",
+    a: "Tok urgandek, soniyalar davom etadigan va yengil tegishdan boshlanadigan og'riq ko'proq nervga o'xshaydi. Bitta tishda simillab uzoq turadigan, issiq yoki sovuqdan kuchayadigan og'riq ko'proq tishga o'xshaydi. Tashxisni shifokor qo'yadi.",
+  },
+  {
+    q: "Uch shoxli nerv nimadan og'riydi?",
+    a: "Ko'pincha miya asosidagi qon tomir nervga tegib, uni bosib turadi. Ba'zan sabab tarqoq skleroz yoki o'sma bo'ladi. Sababni bilish uchun odatda MRT qilinadi. Davolash odatda dori bilan boshlanadi.",
   },
   {
     q: "Davolangandan keyin og'riq qaytadimi?",
