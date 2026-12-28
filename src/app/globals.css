@@ -43,7 +43,7 @@ section { padding: 60px 0; }
 
 .hero { background: var(--deep); color: #fff; padding: 36px 0 0; overflow: hidden; }
 .hero .lead { margin: 16px 0 24px; font-size: 1.12rem; color: #d9ece4; max-width: 30em; }
-.nerve { display: block; width: calc(100% + 20px); margin-top: 22px; }
+.nerve { display: block; overflow: visible; width: calc(100% + 20px); margin-top: 22px; }
 .pulse { transform-origin: 284px 270px; animation: ping 2.4s ease-out infinite; }
 @keyframes ping { from { transform: scale(1); opacity: 1; } to { transform: scale(3); opacity: 0; } }
 
