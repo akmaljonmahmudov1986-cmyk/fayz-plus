@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { countryOf } from '@/lib/phone';
 import { NextRequest, NextResponse } from 'next/server';
 
 function normalizeText(value: unknown) {
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
     if (phoneDigits.length === 9) phoneDigits = `998${phoneDigits}`;
     const userData: Record<string, unknown> = {
       ph: [sha(phoneDigits)],
-      country: [sha('uz')],
+      country: [sha(countryOf(phoneDigits)?.id ?? 'uz')],
     };
     const fn = ism.trim().split(/\s+/)[0]?.toLowerCase();
     const ln = familiya.trim().split(/\s+/)[0]?.toLowerCase();

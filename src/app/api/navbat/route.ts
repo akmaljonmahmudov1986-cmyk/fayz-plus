@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { countryOf } from "@/lib/phone";
 import { NextRequest, NextResponse } from "next/server";
 
 function sha256(v: string) {
@@ -23,7 +24,7 @@ async function sendMetaLead(req: NextRequest, d: {
     ph: [sha256(phone)],
     client_ip_address: req.headers.get("x-forwarded-for")?.split(",")[0]?.trim(),
     client_user_agent: req.headers.get("user-agent") || undefined,
-    country: [sha256("uz")],
+    country: [sha256(countryOf(phone)?.id ?? "uz")],
   };
   if (firstName) user_data.fn = [sha256(firstName)];
   if (d.fbp) user_data.fbp = d.fbp;
@@ -54,11 +55,18 @@ async function sendMetaLead(req: NextRequest, d: {
   }
 }
 
+// Telegram HTML rejimida "<" yoki "&" bo'lgan ism xabarni buzadi va ariza yo'qoladi.
+const esc = (v: unknown) =>
+  String(v).slice(0, 1000).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
 export async function POST(req: NextRequest) {
   try {
     const data = await req.json();
     const { ism, telefon, izoh, eventId, fbp, fbc, pageUrl } = data;
     const src = data.src === "nevro" ? "nevro" : "fayz";
+
+    // Yashirin maydonni faqat botlar to'ldiradi.
+    if (data.website) return NextResponse.json({ ok: true });
 
     if (!ism || !telefon) {
       return NextResponse.json(
@@ -86,13 +94,15 @@ export async function POST(req: NextRequest) {
     });
     const purchaseLink = `https://www.fayzplus.uz/admin/purchase?${purchaseParams.toString()}`;
 
+    const davlat = countryOf(String(telefon))?.name;
     const text =
       `🩺 <b>Yangi konsultatsiya so'rovi</b>\n\n` +
-      `👤 <b>Ism-sharif:</b> ${ism}\n` +
-      `📞 <b>Telefon:</b> ${telefon}\n` +
+      `👤 <b>Ism-sharif:</b> ${esc(ism)}\n` +
+      `📞 <b>Telefon:</b> ${esc(telefon)}\n` +
+      (davlat ? `🌍 <b>Davlat:</b> ${davlat}\n` : "") +
       `🏷 <b>Manba:</b> ${src === "nevro" ? "Nevro Help" : "Fayz Plus"}\n` +
-      `📝 <b>Murojaat:</b> ${izoh || "—"}\n\n` +
-      `<a href="${purchaseLink}">Purchase yuborish</a>`;
+      `📝 <b>Murojaat:</b> ${izoh ? esc(izoh) : "—"}\n\n` +
+      `<a href="${esc(purchaseLink)}">Purchase yuborish</a>`;
 
     const tgUrl = `https://api.telegram.org/bot${token}/sendMessage`;
 
