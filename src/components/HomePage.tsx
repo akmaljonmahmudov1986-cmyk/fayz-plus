@@ -1,5 +1,5 @@
 import LeadForm, { type FormText } from "@/components/LeadForm";
-import { clinic, conditions, faq, formConditions, formatPhone, photos, services, steps } from "@/lib/clinic";
+import { clinic, conditions, faq, formConditions, formConditionDirs, formatPhone, photos, services, steps } from "@/lib/clinic";
 import { countries } from "@/lib/phone";
 import { home, privacy, write, type Script } from "@/lib/script";
 
@@ -182,6 +182,7 @@ export default function HomePage({ script }: { script: Script }) {
             <h2>{t("Ko'rikka yozilish")}</h2>
             <LeadForm
               conditions={formConditions.map(t)}
+              conditionDirs={formConditionDirs}
               countryNames={Object.fromEntries(countries.map((c) => [c.id, t(c.name)]))}
               text={Object.fromEntries(Object.entries(formText).map(([k, v]) => [k, t(v)])) as FormText}
               phone={phone}
